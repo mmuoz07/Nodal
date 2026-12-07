@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodal · La IA que vive en tu navegador</title>
+<meta name="description" content="Asistente de IA que se ejecuta en tu propio equipo, con cuenta e historial privado.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">nodal<span>.</span></a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">&#9776;</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <div class="dropdown">
+        <button class="dd-btn" aria-haspopup="true" aria-expanded="false">Producto</button>
+        <div class="dd-panel">
+          <a href="index.html#cambio">Por qué Nodal<small>Nube frente a IA local</small></a>
+          <a href="index.html#tecnologia">Tecnología<small>Las cuatro ideas clave</small></a>
+          <a href="index.html#rendimiento">Rendimiento<small>Compáralo tú mismo</small></a>
+        </div>
+      </div>
+      <a href="app.html">Asistente</a>
+      <a href="contacto.html">Contacto</a>
+      <a class="btn btn-sm" href="app.html">Probar ahora</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container">
+    <p class="badge glass">Nodal 1.0 · IA que corre en tu equipo</p>
+    <h1 class="grad">La inteligencia artificial ya no vive en la nube.</h1>
+    <p class="lead">Nodal ejecuta el modelo en tu propio navegador. Tus textos no se envían a ninguna API de IA y no hay cuotas por uso.</p>
+    <div class="cta-row">
+      <a class="btn" href="app.html">Probar el asistente</a>
+      <a class="link-u" href="#cambio">Ver por qué es distinto</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cambio">
+  <div class="container">
+    <h2 class="rv">Por qué lo cambiamos todo</h2>
+    <p class="rv muted" style="margin-top:14px;max-width:560px">Usar IA ha significado enviar tu información a un servidor ajeno y pagar por cada respuesta. Esto es lo que cambia.</p>
+    <div class="compare">
+      <div class="card glass rv">
+        <h3 class="muted">El modelo tradicional</h3>
+        <ul><li><span class="x">✕</span>Tus datos viajan a servidores de terceros</li><li><span class="x">✕</span>Cada consulta depende de la red</li><li><span class="x">✕</span>Pagas por uso y la factura crece</li><li><span class="x">✕</span>Sin internet, no hay IA</li></ul>
+      </div>
+      <div class="card glass glow rv">
+        <h3>Con Nodal</h3>
+        <ul><li><span class="v">✓</span>El modelo se ejecuta en tu equipo</li><li><span class="v">✓</span>Sin esperas de red tras cargar el modelo</li><li><span class="v">✓</span>Sin cuotas por consulta</li><li><span class="v">✓</span>Funciona sin conexión una vez descargado</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tecnologia">
+  <div class="container">
+    <h2 class="rv">Cuatro ideas. Un solo cambio.</h2>
+    <div class="bento">
+      <article class="card glass glow rv"><p class="tag">Motor</p><h3>Inferencia con la GPU de tu equipo</h3><p>Usa WebGPU para acelerar el modelo directamente en tu tarjeta gráfica, sin instalar nada.</p>
+        <div class="chipbar" aria-hidden="true"><i style="background:rgba(139,127,255,.7)"></i><i style="background:rgba(79,209,238,.6)"></i><i style="background:rgba(232,121,249,.5)"></i></div></article>
+      <article class="card glass glow rv"><p class="tag">Privacidad</p><h3>Tus textos no salen</h3><p>La IA procesa en tu navegador. Solo se guarda tu historial, en tu cuenta.</p></article>
+      <article class="card glass glow rv"><p class="tag">Modelos compactos</p><h3>Cuantización de 4 bits</h3><p>Modelos reducidos que caben en un portátil normal.</p></article>
+      <article class="card glass glow rv"><p class="tag">Tu cuenta</p><h3>Historial privado y sincronizado</h3><p>Tus conversaciones se guardan con seguridad a nivel de fila: solo tú puedes leerlas, desde cualquier dispositivo.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rendimiento">
+  <div class="container">
+    <h2 class="rv">El rendimiento se nota</h2>
+    <p class="rv muted" style="margin-top:14px;max-width:560px">Mueve el control para comparar el tiempo estimado de analizar un documento.</p>
+    <div class="perf glass glow rv" id="perf">
+      <div class="range-head"><label for="pg">Tamaño del documento</label><b id="pgv">120 páginas</b></div>
+      <input id="pg" type="range" min="1" max="500" value="120">
+      <div class="bars">
+        <div><div class="bar-top"><span class="muted">IA en la nube (estimado)</span><b id="t1"></b></div><div class="track"><div id="b1" class="fill" style="background:#6b6b78"></div></div></div>
+        <div><div class="bar-top"><span>Nodal (estimado)</span><b id="t2" style="color:#b9b0ff"></b></div><div class="track"><div id="b2" class="fill" style="background:linear-gradient(90deg,#8b7fff,#4fd1ee)"></div></div></div>
+      </div>
+      <div class="stats">
+        <div><b data-count="0" data-suf=" B">0</b><span>enviados a una API de IA</span></div>
+        <div><b data-count="0" data-suf=" €">0</b><span>por consulta</span></div>
+        <div><b data-count="100" data-suf=" %">0</b><span>en tu equipo</span></div>
+      </div>
+      <p class="note">Los tiempos del comparador son estimaciones ilustrativas, no mediciones reales.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-final">
+  <div class="container">
+    <h2 class="grad rv">Pruébalo ahora mismo.</h2>
+    <p class="rv">Crea una cuenta gratis, carga el modelo y empieza a conversar.</p>
+    <a class="btn rv" href="app.html">Abrir el asistente</a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container foot">
+    <span>&copy; 2026 Nodal</span>
+    <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="app.html">Asistente</a><a href="contacto.html">Contacto</a></nav>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

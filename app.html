@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente · Nodal</title>
+<meta name="description" content="Asistente de IA que corre en tu navegador con historial privado.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html">nodal<span>.</span></a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">&#9776;</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <div class="dropdown">
+        <button class="dd-btn" aria-haspopup="true" aria-expanded="false">Producto</button>
+        <div class="dd-panel">
+          <a href="index.html#cambio">Por qué Nodal<small>Nube frente a IA local</small></a>
+          <a href="index.html#tecnologia">Tecnología<small>Las cuatro ideas clave</small></a>
+          <a href="index.html#rendimiento">Rendimiento<small>Compáralo tú mismo</small></a>
+        </div>
+      </div>
+      <a href="app.html" aria-current="page">Asistente</a>
+      <a href="contacto.html">Contacto</a>
+      <a class="btn btn-sm" href="app.html">Probar ahora</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="container section" style="padding-top:56px">
+  <div class="page-title"><h1 class="grad" style="font-size:clamp(2rem,5vw,3.2rem)">Asistente</h1><p>El modelo se ejecuta en tu navegador. Tu historial se guarda en tu cuenta.</p></div>
+  <div id="banner" class="warn hidden" style="margin-top:28px">Falta configurar Supabase: abre <code>js/config.js</code> y pega tus claves (mira el README).</div>
+
+  <section id="auth" class="box glass narrow" style="margin-top:36px">
+    <h2 id="authTitle" style="font-size:1.7rem">Entrar</h2>
+    <form id="authForm" class="stack" style="margin-top:20px" novalidate>
+      <div><label for="em">Correo</label><input id="em" class="field" type="email" autocomplete="email" required></div>
+      <div><label for="pw">Contraseña (mínimo 8 caracteres)</label><input id="pw" class="field" type="password" autocomplete="current-password" minlength="8" required></div>
+      <button id="authBtn" class="btn" style="width:100%" type="submit">Entrar</button>
+    </form>
+    <p id="authMsg" class="msg" role="status" style="margin-top:10px"></p>
+    <button id="toggle" class="link-btn">¿No tienes cuenta? Crear una</button>
+  </section>
+
+  <section id="app" class="hidden" style="margin-top:36px">
+    <div class="box glass">
+      <div class="app-top">
+        <span class="muted" style="font-size:.9rem">Sesión: <b id="who" style="color:#fff;font-weight:500"></b></span>
+        <button id="logout" class="btn btn-sm btn-ghost">Cerrar sesión</button>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="app-top">
+        <div id="status" class="muted" style="font-size:.92rem">El modelo aún no está cargado.</div>
+        <div class="acts"><button id="load" class="btn btn-sm">Cargar modelo</button><button id="clear" class="btn btn-sm btn-ghost">Borrar historial</button></div>
+      </div>
+      <div id="progress" class="progress hidden"><div id="pbar"></div></div>
+      <p id="gpuwarn" class="msg hidden" style="color:#fde68a;margin-top:10px">Tu navegador no admite WebGPU. Usa Chrome o Edge de escritorio actualizados.</p>
+      <div id="log" class="log" aria-live="polite"></div>
+      <form id="chatForm" class="send-row">
+        <label for="msg" class="sr-only">Mensaje</label>
+        <input id="msg" class="field" placeholder="Escribe tu pregunta…" autocomplete="off" disabled>
+        <button id="send" class="btn" disabled>Enviar</button>
+      </form>
+      <p class="note">La primera carga descarga el modelo (cientos de MB) y queda en caché. Es un modelo pequeño: puede equivocarse.</p>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container foot">
+    <span>&copy; 2026 Nodal</span>
+    <nav aria-label="Pie"><a href="index.html">Inicio</a><a href="app.html">Asistente</a><a href="contacto.html">Contacto</a></nav>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
